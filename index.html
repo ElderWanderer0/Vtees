@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Yakınınızdaki doğrulanmış yardım taleplerini bulun ve desteğinizi ihtiyaç sahibine ulaştırın."
+    />
+    <title>Vtees — Destek, doğru yere ulaşsın</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="location-data.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Ana menü">
+        <a class="brand" href="#" aria-label="Vtees ana sayfa">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M20 34s-13-7.8-13-18A7.5 7.5 0 0 1 20 11a7.5 7.5 0 0 1 13 5c0 10.2-13 18-13 18Z" fill="currentColor" />
+              <path d="M20 27V16m-5.5 5.5L20 16l5.5 5.5" stroke="#F8F7F2" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>Vtees</strong><small>DAYANIŞMA PLATFORMU</small></span>
+        </a>
+
+        <div class="menu-label">MENÜ</div>
+        <nav class="primary-nav">
+          <button class="nav-link is-active" data-view="overview">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="11" width="7" height="10" rx="2"/><rect x="3" y="14" width="8" height="7" rx="2"/></svg>
+            Genel bakış
+          </button>
+          <button class="nav-link" data-view="requests">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8M8 8h8M8 12h5m-8-8h1m-1 4h1m-1 4h1m-1 4h1m13-2v5H4V3h12l4 4v5m-5 5 2 2 4-4"/></svg>
+            Yardım talepleri <span class="nav-count" id="nav-count">6</span>
+          </button>
+          <button class="nav-link" data-view="map">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15m6-12v15"/></svg>
+            Harita &amp; noktalar
+          </button>
+          <button class="nav-link" data-view="impact">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 15l4-4 3 3 6-7"/><path d="M16 7h5v5"/></svg>
+            Etki raporu
+          </button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <section class="side-card">
+          <span class="side-card-icon" aria-hidden="true">♡</span>
+          <strong>Bir küçük destek,<br />büyük bir fark.</strong>
+          <p>Bugün bir kişinin ihtiyacını karşılamaya ne dersin?</p>
+          <button class="text-action" data-action="browse">Taleplere göz at <span aria-hidden="true">↗</span></button>
+        </section>
+        <div class="sidebar-footer"><span class="secure-dot"></span> Güvenli ve doğrulanmış destek</div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Vtees</span><span class="crumb-slash">/</span><strong id="current-section">Genel bakış</strong></div>
+          <div class="topbar-actions">
+            <div class="location-pair" aria-label="Talep konum filtreleri">
+              <label class="location-select">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                <select id="city-select" aria-label="İl seçin"><option value="all">Tüm iller</option></select>
+              </label>
+              <label class="district-select-wrap">
+                <select class="district-select" id="district-select" aria-label="İlçe seçin" disabled><option value="all">Tüm ilçeler</option></select>
+              </label>
+            </div>
+            <button class="icon-button notification-button" aria-label="Bildirimler">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg>
+              <span class="notification-dot"></span>
+            </button>
+            <button class="profile-button" aria-label="Profil: Deniz Yılmaz"><span class="avatar">DY</span><span class="profile-name">Deniz Yılmaz</span><span class="chevron">⌄</span></button>
+          </div>
+        </header>
+
+        <main class="page-content">
+          <section class="view-panel is-visible" id="overview-view">
+            <div class="welcome-row">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-line"></span> 10 Ekim 2026, Cumartesi</div>
+                <h1>Merhaba Deniz, <span>Vtees bugün de seninle.</span></h1>
+                <p class="welcome-subtitle">Yakınındaki bir ihtiyacı, birlikte gerçek bir desteğe dönüştürelim.</p>
+              </div>
+              <button class="button button-primary" data-action="open-request">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-7-7h14"/></svg>
+                Yardım talebi oluştur
+              </button>
+            </div>
+
+            <div class="stats-grid">
+              <article class="stat-card">
+                <div class="stat-top"><span class="stat-icon icon-green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.5-8.8 11-8.8 11S3.2 14.2 3.2 8.7A5.1 5.1 0 0 1 12 5.4a5.1 5.1 0 0 1 8.8 3.3Z"/></svg></span><span class="stat-period">Bu ay</span></div>
+                <div class="stat-value">1,284</div><div class="stat-label">Ulaşılan ihtiyaç sahibi</div><div class="stat-foot positive"><span>↗ 12%</span> geçen aya göre</div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top"><span class="stat-icon icon-orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-6-4.5c0 1.7 2.7 3 6 3s6-1.3 6-3-2.7-3-6-3-6-1.3-6-3 2.7-3 6-3 6 1.3 6 3"/></svg></span><span class="stat-period">Aktif</span></div>
+                <div class="stat-value" id="active-count">248</div><div class="stat-label">Destek bekleyen talep</div><div class="stat-foot">En çok ihtiyaç: <strong>gıda desteği</strong></div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top"><span class="stat-icon icon-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm10 10v-2a4 4 0 0 0-3-3.9m-1-12a4 4 0 0 1 0 7.8"/></svg></span><span class="stat-period">Topluluk</span></div>
+                <div class="stat-value">3,612</div><div class="stat-label">Aktif gönüllü</div><div class="stat-foot">Mahallende <strong>42 gönüllü</strong> var</div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top"><span class="stat-icon icon-lilac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-4.4-8-11a4.7 4.7 0 0 1 8-3.3A4.7 4.7 0 0 1 20 10c0 6.6-8 11-8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="stat-period">Senin katkın</span></div>
+                <div class="stat-value">8 <span class="value-unit">destek</span></div><div class="stat-label">Birlikte tamamladığın talep</div><div class="stat-foot">İyi ki varsın <span class="small-heart">♥</span></div>
+              </article>
+            </div>
+
+            <div class="section-heading">
+              <div><div class="section-kicker">BUGÜN YAKININDA</div><h2>Bir el uzatabilirsin</h2></div>
+              <button class="subtle-link" data-action="browse">Tüm talepleri gör <span aria-hidden="true">→</span></button>
+            </div>
+
+            <div class="dashboard-grid">
+              <section class="requests-panel">
+                <div class="filter-row" aria-label="Talep kategorileri">
+                  <button class="filter-chip is-selected" data-category="all">Tümü <span>6</span></button>
+                  <button class="filter-chip" data-category="Gıda">Gıda</button>
+                  <button class="filter-chip" data-category="Sağlık">Sağlık</button>
+                  <button class="filter-chip" data-category="Eğitim">Eğitim</button>
+                  <button class="filter-chip" data-category="Giyim">Giyim</button>
+                </div>
+                <div class="request-list" id="request-list" aria-live="polite"></div>
+                <div class="empty-state" id="empty-state" hidden><span>♡</span><strong>Bu kategoride şimdilik talep yok</strong><p>Başka bir kategoriye göz atabilirsin.</p></div>
+              </section>
+              <aside class="map-card">
+                <div class="map-card-header">
+                  <div><div class="section-kicker">DAYANIŞMA HARİTASI</div><h3>Yakınındaki noktalar</h3></div>
+                  <button class="map-expand" data-view="map" aria-label="Haritayı büyüt">↗</button>
+                </div>
+                <div class="mini-map" role="img" aria-label="İstanbul'daki doğrulanmış yardım noktalarını gösteren temsili harita">
+                  <svg class="map-drawing" viewBox="0 0 520 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <rect width="520" height="350" fill="#eff1e8"/>
+                    <path class="park-area" d="M0 0h139l20 58-25 43 16 43-33 37-45-11-18 38L0 192Z"/>
+                    <path class="park-area" d="m347 194 47-14 18 35 39 17-8 61-49 13-39-30-37-3Z"/>
+                    <path class="waterway" d="M273-20c-38 57 28 83-3 130s20 68-10 107 4 80-30 153"/>
+                    <path class="street" d="M-10 64 214 40l94 29 227-17M-20 112l246-23 100 45 213-30M-10 175l208-36 106 46 226-28M-10 237l240-37 90 53 210-44M-10 297l210-35 125 45 202-52"/>
+                    <path class="street minor" d="m74-10 17 116-32 90 19 164m78-353 19 113-20 82 28 116m167-326-4 104 49 92-17 131m77-340-30 114 24 90-12 120"/>
+                    <path class="street minor" d="M-5 31 163 97l67 63 114 13 177 89M7 328l124-76 80-58 101-16 184-83"/>
+                    <path class="main-road" d="M-10 206c87-8 123-39 213-35 88 3 107 54 186 45 50-6 88-36 147-40"/>
+                    <text class="map-label" x="57" y="82">ŞİŞLİ</text><text class="map-label" x="365" y="88">BEŞİKTAŞ</text>
+                    <text class="map-label" x="360" y="278">KADIKÖY</text><text class="map-label" x="71" y="284">FATİH</text>
+                    <text class="map-water-label" x="262" y="182" transform="rotate(-77 262 182)">BOĞAZİÇİ</text>
+                    <circle class="map-halo" cx="127" cy="149" r="20"/><circle class="map-pin pin-green" cx="127" cy="149" r="9"/>
+                    <circle class="map-halo" cx="378" cy="145" r="20"/><circle class="map-pin pin-orange" cx="378" cy="145" r="9"/>
+                    <circle class="map-halo" cx="327" cy="250" r="20"/><circle class="map-pin pin-blue" cx="327" cy="250" r="9"/>
+                    <circle class="map-halo" cx="171" cy="239" r="20"/><circle class="map-pin pin-green" cx="171" cy="239" r="9"/>
+                  </svg>
+                  <div class="map-legend"><span><i class="legend-dot dot-green"></i>4 yardım noktası</span><span><i class="legend-dot dot-orange"></i>Yakın talepler</span></div>
+                </div>
+                <div class="map-card-footer"><span><span class="live-pulse"></span> İstanbul, Türkiye</span><button data-view="map">Haritayı keşfet <span aria-hidden="true">→</span></button></div>
+              </aside>
+            </div>
+
+            <div class="trust-note"><span class="trust-icon">✓</span><span>Tüm talepler, <strong>devlet onaylı yardım noktalarında</strong> doğrulanır. Kişisel bilgiler gizli tutulur.</span><button class="info-button" aria-label="Doğrulama süreci hakkında bilgi">i</button></div>
+          </section>
+
+          <section class="view-panel" id="requests-view">
+            <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> DAYANIŞMA AĞI</div><h1>Yardım talepleri</h1><p class="welcome-subtitle">Desteğini ihtiyaç sahibine ulaştır. Her talep doğrulanmış bir noktadan gelir.</p></div><button class="button button-primary" data-action="open-request">＋ Yeni talep</button></div>
+            <div class="all-requests-toolbar"><div class="filter-row" aria-label="Talep kategorileri"><button class="filter-chip is-selected" data-category="all">Tümü <span>6</span></button><button class="filter-chip" data-category="Gıda">Gıda</button><button class="filter-chip" data-category="Sağlık">Sağlık</button><button class="filter-chip" data-category="Eğitim">Eğitim</button><button class="filter-chip" data-category="Giyim">Giyim</button></div><label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="request-search" type="search" placeholder="Talep veya mahalle ara" /></label></div>
+            <div class="all-requests-grid" id="all-request-list"></div>
+            <div class="empty-state" id="all-empty-state" hidden><span>♡</span><strong>Aramana uygun bir talep bulunamadı</strong><p>Arama kelimeni veya filtreleri değiştirebilirsin.</p></div>
+          </section>
+
+          <section class="view-panel" id="map-view">
+            <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> DAYANIŞMA AĞI</div><h1>Harita &amp; yardım noktaları</h1><p class="welcome-subtitle">Doğrulanmış yardım noktalarını ve destek bekleyen talepleri keşfet.</p></div><div class="location-pair location-pair-map" aria-label="Harita konum filtreleri"><label class="location-select map-city-select"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><select id="map-city-select" aria-label="Haritada il seçin"><option value="all">Tüm iller</option></select></label><label class="district-select-wrap map-district-select-wrap"><select class="district-select" id="map-district-select" aria-label="Haritada ilçe seçin" disabled><option value="all">Tüm ilçeler</option></select></label></div></div>
+            <div class="large-map-layout">
+              <div class="large-map" role="img" aria-label="Temsili İstanbul dayanışma haritası">
+                <svg class="map-drawing" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="900" height="600" fill="#eff1e8"/><path class="park-area" d="M0 0h212l32 103-39 66 25 70-50 56-68-17-27 58-85-5Z"/><path class="park-area" d="m593 333 74-22 29 56 65 31-14 104-80 20-65-51-61-5Z"/>
+                  <path class="waterway" d="M472-40c-64 98 49 142-5 220s33 113-44 184 7 135-46 268"/>
+                  <path class="street" d="M-20 110 347 69l155 51 418-31M-20 196l399-38 159 75 394-53M-20 306l344-60 172 77 393-45M-20 407l397-61 151 88 379-80M-20 512l346-51 201 67 371-91"/>
+                  <path class="street minor" d="m121-10 27 191-53 146 33 272m134-619 32 185-34 134 46 193m285-580-7 173 80 155-28 218m128-576-49 191 39 151-20 204"/>
+                  <path class="street minor" d="M-10 51 251 161l108 107 184 21 317 159M12 572l210-134 136-98 171-26 318-142"/>
+                  <path class="main-road" d="M-20 361c145-13 206-66 355-59 146 5 177 90 309 74 84-10 148-59 276-66"/>
+                  <text class="map-label" x="102" y="139">ŞİŞLİ</text><text class="map-label" x="635" y="146">BEŞİKTAŞ</text><text class="map-label" x="614" y="478">KADIKÖY</text><text class="map-label" x="112" y="481">FATİH</text><text class="map-water-label" x="459" y="302" transform="rotate(-77 459 302)">BOĞAZİÇİ</text>
+                  <g class="large-map-markers"><circle class="map-halo" cx="218" cy="252" r="24"/><circle class="map-pin pin-green" cx="218" cy="252" r="11"/><circle class="map-halo" cx="658" cy="236" r="24"/><circle class="map-pin pin-orange" cx="658" cy="236" r="11"/><circle class="map-halo" cx="586" cy="432" r="24"/><circle class="map-pin pin-blue" cx="586" cy="432" r="11"/><circle class="map-halo" cx="295" cy="409" r="24"/><circle class="map-pin pin-green" cx="295" cy="409" r="11"/><circle class="map-halo" cx="744" cy="348" r="24"/><circle class="map-pin pin-green" cx="744" cy="348" r="11"/></g>
+                </svg>
+                <div class="map-controls"><button aria-label="Haritayı büyüt">+</button><button aria-label="Haritayı küçült">−</button></div>
+                <div class="map-attribution">Harita gösterimi temsilidir</div>
+              </div>
+              <aside class="map-side-panel"><div class="map-side-heading"><div><div class="section-kicker">BU BÖLGEDE</div><h3>Yakınındaki noktalar</h3></div><span class="count-pill">4 nokta</span></div><div class="station-list">
+                <article class="station-item"><span class="station-icon station-food">⌂</span><span><strong>Fatih Dayanışma Noktası</strong><small>Fatih, İstanbul · 0.8 km</small></span><span class="station-status">Açık</span></article>
+                <article class="station-item"><span class="station-icon station-health">＋</span><span><strong>Şişli Sağlık Destek Noktası</strong><small>Şişli, İstanbul · 1.4 km</small></span><span class="station-status">Açık</span></article>
+                <article class="station-item"><span class="station-icon station-food">⌂</span><span><strong>Beşiktaş İyilik İstasyonu</strong><small>Beşiktaş, İstanbul · 2.1 km</small></span><span class="station-status">Açık</span></article>
+                <article class="station-item"><span class="station-icon station-edu">▤</span><span><strong>Kadıköy Destek Noktası</strong><small>Kadıköy, İstanbul · 3.6 km</small></span><span class="station-status">Açık</span></article>
+              </div><div class="map-side-note"><span>✓</span> Haritadaki noktalar resmi kurumlarca doğrulanmıştır.</div></aside>
+            </div>
+          </section>
+
+          <section class="view-panel" id="impact-view">
+            <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> BİRLİKTE DAHA GÜÇLÜ</div><h1>Dayanışmanın etkisi</h1><p class="welcome-subtitle">Her destek, daha sağlıklı ve eşit bir yaşama atılan küçük bir adım.</p></div><span class="report-period">Ekim 2026 <span>⌄</span></span></div>
+            <div class="impact-hero"><div><div class="section-kicker">DAYANIŞMA, GERÇEK BİR FARK YARATIR</div><h2>Birlikte, ihtiyaçları<br /><span>umut dolu adımlara</span> dönüştürüyoruz.</h2><p>Her talep bir insanın sesini, her destek ise birlikte hareket etmenin gücünü temsil ediyor.</p></div><div class="impact-illustration" aria-hidden="true"><span class="impact-sun"></span><span class="impact-circle circle-one"></span><span class="impact-circle circle-two"></span><span class="impact-hand">♡</span><span class="impact-leaf leaf-one">⌁</span><span class="impact-leaf leaf-two">⌁</span></div></div>
+            <div class="impact-stats"><article><span class="impact-stat-icon icon-green">♡</span><div class="impact-number">1,284</div><div class="impact-label">Kişiye doğrudan ulaşıldı</div><div class="impact-context">Bu ay · 3 şehirde</div></article><article><span class="impact-stat-icon icon-orange">＋</span><div class="impact-number">936</div><div class="impact-label">Gıda ve temel ihtiyaç desteği</div><div class="impact-context">İhtiyaçlar doğrulanarak eşleştirildi</div></article><article><span class="impact-stat-icon icon-blue">⌂</span><div class="impact-number">18</div><div class="impact-label">Aktif dayanışma noktası</div><div class="impact-context">Devlet onaylı · 3 şehirde</div></article></div>
+            <div class="impact-bottom-note"><span>✳</span><div><strong>Önce insan, birlikte çözüm.</strong><p>Platform, sürdürülebilir kalkınma amaçlarından açlığa son, sağlık ve kaliteli yaşam ile eşitsizliklerin azaltılmasına odaklanır. Desteği yerel ve doğrulanmış noktalarla buluşturarak insanların temel ihtiyaçlara daha eşit erişimini kolaylaştırır.</p></div></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" data-action="close-modal" aria-label="Pencereyi kapat">×</button>
+        <div id="modal-content"></div>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
