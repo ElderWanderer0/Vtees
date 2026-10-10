@@ -1,3 +1,4 @@
+const API_BASE_URL = "https://herbs-scarce-plank.ngrok-free.dev";
 const requests = [
   { id: "talep-1", category: "Gıda", title: "Temel gıda kolisi", description: "Dört kişilik ailemiz için temel gıda ürünlerine ihtiyacımız var. Talebimiz yardım noktasında doğrulanmıştır.", district: "Fatih", city: "İstanbul", distance: 0.8, time: "12 dk önce", urgency: "Öncelikli", icon: "⌂" },
   { id: "talep-2", category: "Sağlık", title: "Diyabet ilacı desteği", description: "Düzenli kullanmam gereken ilacım için bu ay desteğe ihtiyacım var. İhtiyaç, sağlık destek noktasınca doğrulanmıştır.", district: "Şişli", city: "İstanbul", distance: 1.4, time: "38 dk önce", urgency: "Öncelikli", icon: "＋" },
