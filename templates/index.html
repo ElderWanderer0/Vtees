@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Vtees Prototip Arayüzü</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f9; }
+        .container { display: flex; gap: 20px; }
+        .box { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); width: 33%; }
+        button { padding: 10px 15px; margin: 5px 0; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 4px; }
+        button:hover { background: #0056b3; }
+        .complete-btn { background: #28a745; margin-left: 10px; }
+        .stats-btn { background: #6f42c1; }
+        .stats-btn:hover { background: #59339d; }
+        li { margin-bottom: 15px; padding: 10px; border-bottom: 1px solid #eee; }
+        .heatmap-badge { background: #dc3545; color: white; padding: 3px 8px; border-radius: 12px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>Vtees Entegrasyon ve Test Ekranı</h1>
+    <div class="container">
+        
+        <!-- 1. SOL TARAF: KİOSK SİMÜLASYONU -->
+        <div class="box">
+            <h2>📱 Kiosk (Yardım İste)</h2>
+            <p>Sahadaki cihazdan veri gönderir:</p>
+            <button onclick="sendRequest('Sağlık/İlaç')">💊 İlaç Talep Et</button>
+            <button onclick="sendRequest('Gıda')">🍞 Gıda Talep Et</button>
+            <button onclick="sendRequest('Kıyafet')">👕 Kıyafet Talep Et</button>
+            <p id="kiosk-status" style="color: green; font-weight: bold;"></p>
+        </div>
+
+        <!-- 2. ORTA TARAF: GÖNÜLLÜ SİMÜLASYONU -->
+        <div class="box">
+            <h2>🌍 Gönüllü Uygulaması</h2>
+            <button onclick="loadRequests()">🔄 Bekleyenleri Yenile</button>
+            <ul id="requests-list">
+                <!-- Bekleyen talepler buraya gelecek -->
+            </ul>
+        </div>
+
+        <!-- 3. SAĞ TARAF: ADMİN / ISI HARİTASI -->
+        <div class="box">
+            <h2>📊 Admin Paneli (Isı Haritası)</h2>
+            <p>Hangi bölgede yoğunluk olduğunu gösterir:</p>
+            <button class="stats-btn" onclick="loadStats()">📈 İstatistikleri Güncelle</button>
+            <ul id="stats-list">
+                <!-- İstatistikler buraya gelecek -->
+            </ul>
+        </div>
+
+    </div>
+
+    <script>
+        const API_BASE = "/api"; // Dinamik yol kullanıyoruz (Ngrok veya Localhost uyumlu)
+
+        // 1. Kiosk -> Yeni Talep Oluştur
+        async function sendRequest(category) {
+            const response = await fetch(`${API_BASE}/requests`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ kiosk_id: 1, category: category })
+            });
+            const data = await response.json();
+            document.getElementById('kiosk-status').innerText = `İletildi! (ID: ${data.request_id})`;
+            
+            // İşlem sonrası diğer panelleri de otomatik güncelle
+            loadRequests(); 
+            loadStats();
+        }
+
+        // 2. Gönüllü -> Bekleyen Talepleri Çek
+        async function loadRequests() {
+            const response = await fetch(`${API_BASE}/requests/pending`);
+            const requests = await response.json();
+            const list = document.getElementById('requests-list');
+            list.innerHTML = ""; 
+            
+            if(requests.length === 0) {
+                list.innerHTML = "<li>Şu an bekleyen talep yok.</li>";
+                return;
+            }
+
+            requests.forEach(req => {
+                list.innerHTML += `
+                    <li>
+                        <strong>İhtiyaç:</strong> ${req.category} <br>
+                        <strong>Konum:</strong> ${req.location_name} <br>
+                        <button class="complete-btn" onclick="completeRequest(${req.id})">✅ Teslim Edildi</button>
+                    </li>
+                `;
+            });
+        }
+
+        // Gönüllü -> Talebi Tamamla
+        async function completeRequest(id) {
+            await fetch(`${API_BASE}/requests/${id}/complete`, { method: 'PUT' });
+            loadRequests(); // Listeyi yenile
+        }
+
+        // 3. Admin -> Isı Haritası İstatistiklerini Çek
+        async function loadStats() {
+            const response = await fetch(`${API_BASE}/stats/heatmap`);
+            const stats = await response.json();
+            const list = document.getElementById('stats-list');
+            list.innerHTML = ""; 
+
+            if(stats.length === 0) {
+                list.innerHTML = "<li>Henüz aktif kiosk verisi yok.</li>";
+                return;
+            }
+
+            stats.forEach(stat => {
+                list.innerHTML += `
+                    <li>
+                        <strong>Bölge:</strong> ${stat.location_name} <br>
+                        <strong>Koordinat:</strong> ${stat.latitude}, ${stat.longitude} <br>
+                        <strong>Toplam Talep:</strong> <span class="heatmap-badge">${stat.total_requests}</span>
+                    </li>
+                `;
+            });
+        }
+
+        // Sayfa ilk yüklendiğinde her iki tabloyu da otomatik doldur
+        window.onload = function() {
+            loadRequests();
+            loadStats();
+        };
+    </script>
+</body>
+</html>
